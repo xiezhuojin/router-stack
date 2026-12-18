@@ -1,6 +1,6 @@
 services:
   cloudflared:
-    image: cloudflare/cloudflared
+    image: cloudflare/cloudflared:latest-amd64@sha256:dc11db6ef602e6817b15649c3273ed7f468119fbe90d2879bcac2d2b5b52cf8a
     restart: unless-stopped
     network_mode: host
     command: tunnel --no-autoupdate run
