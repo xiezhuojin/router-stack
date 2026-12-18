@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://doco.cd/latest/schemas/deploy.schema.json
+# doco-cd deploys itself from this repo. The stack name and the service name
+# must match the managed Compose project and service so doco-cd recognises
+# the stack as its own after the bootstrap.
+name: doco-cd
+working_dir: doco-cd
+compose_files: [compose.yaml]
+timeout: 120
+
+---
+name: beyondnetwork_edge
+working_dir: beyondnetwork_edge
+compose_files: [compose.yaml]
+timeout: 120
+external_secrets:
+  BEYONDNETWORK_EDGE_TOKEN: cc7900e6-c167-462e-b16e-f1296109d45e:prod:BEYONDNETWORK_EDGE_TOKEN
+
+---
+name: cloudflared
+working_dir: cloudflared
+compose_files: [compose.yaml]
+timeout: 120
+external_secrets:
+  CLOUDFLARED_TOKEN: cc7900e6-c167-462e-b16e-f1296109d45e:prod:CLOUDFLARED_TOKEN
