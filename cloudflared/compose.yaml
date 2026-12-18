@@ -4,5 +4,5 @@ services:
     restart: unless-stopped
     network_mode: host
     command: tunnel --no-autoupdate run
-    environment:
-      - TUNNEL_TOKEN=${CLOUDFLARED_TOKEN}
+    env_file:
+      - .enc.env
