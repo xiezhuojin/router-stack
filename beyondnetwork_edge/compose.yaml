@@ -1,6 +1,7 @@
 services:
   beyondnetwork_edge:
     image: beyondnetwork-registry.cn-shenzhen.cr.aliyuncs.com/beyondnetwork/edge:linux_amd64_latest@sha256:88a07b98e7c60c0fdc0696a67c3052bf8bf8f027bdbd57c486cb5029685742ff
+    privileged: true
     network_mode: host
     dns:
       - 8.8.8.8
