@@ -1,29 +1,11 @@
-# To get started with Dependabot version updates, specify which package ecosystems
-# to update and where their package manifests are located.
+# Dependabot scans each top-level app directory for Docker Compose manifests.
 # See https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
 updates:
   - package-ecosystem: "docker-compose"
-    directory: "/beyondnetwork_edge"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 1
-    groups:
-      all-compose-updates:
-        patterns:
-          - "*"
-  - package-ecosystem: "docker-compose"
-    directory: "/cloudflared"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 1
-    groups:
-      all-compose-updates:
-        patterns:
-          - "*"
-  - package-ecosystem: "docker-compose"
-    directory: "/doco-cd"
+    directories:
+      - "/*"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 1
