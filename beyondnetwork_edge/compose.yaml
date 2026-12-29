@@ -1,6 +1,6 @@
 services:
   beyondnetwork_edge:
-    image: beyondnetwork-registry.cn-shenzhen.cr.aliyuncs.com/beyondnetwork/edge:linux_amd64_latest@sha256:88a07b98e7c60c0fdc0696a67c3052bf8bf8f027bdbd57c486cb5029685742ff
+    image: beyondnetwork-registry.cn-shenzhen.cr.aliyuncs.com/beyondnetwork/edge:beta@sha256:4485dda7df368498d9f98610035e108b25808e1581d39f97eea38ee83effc2b6
     restart: unless-stopped
     privileged: true
     network_mode: host
