@@ -9,17 +9,25 @@ set -eu
 IMAGE="ghcr.io/kimdre/doco-cd:0.125.1"
 DATA_VOLUME="doco-cd_data"
 REPO_URL="https://github.com/xiezhuojin/router-stack.git"
+SOPS_AGE_KEY_FILE="/opt/doco-cd/sops_age_key"
 # Hosts that may receive GIT_ACCESS_TOKEN. Use the host of REPO_URL.
 GIT_AUTH_DOMAINS="${GIT_AUTH_DOMAINS:-"- domains: [github.com]"}"
+
+if [ ! -r "$SOPS_AGE_KEY_FILE" ]; then
+  printf >&2 'SOPS age key file is missing or unreadable: %s\n' "$SOPS_AGE_KEY_FILE"
+  exit 1
+fi
 
 docker volume create "$DATA_VOLUME" >/dev/null
 
 # Add other app settings via environment variables as needed,
-# e.g. GIT_ACCESS_TOKEN or SOPS_AGE_KEY
+# e.g. GIT_ACCESS_TOKEN
 docker run --rm \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$DATA_VOLUME":/data \
+  -v "$SOPS_AGE_KEY_FILE":/run/secrets/sops_age_key:ro \
   -e SELF_UPDATE_ENABLED=true \
+  -e SOPS_AGE_KEY_FILE=/run/secrets/sops_age_key \
   -e GIT_ACCESS_TOKEN="${GIT_ACCESS_TOKEN:-}" \
   -e GIT_AUTH_DOMAINS="$GIT_AUTH_DOMAINS" \
   -e GIT_AUTH_ALLOW_ANY_HOST="${GIT_AUTH_ALLOW_ANY_HOST:-false}" \
