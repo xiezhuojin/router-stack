@@ -18,3 +18,9 @@ name: cloudflared
 working_dir: cloudflared
 compose_files: [compose.yaml]
 timeout: 120
+
+---
+name: singbox
+working_dir: singbox
+compose_files: [compose.yaml]
+timeout: 120

@@ -1,0 +1,9 @@
+services:
+  sing-box:
+    image: ghcr.io/sagernet/sing-box:latest@sha256:1a70a8100855b246cbb83194608c3f00053a534b22e0de1e0447a9e7422dc2c6
+    restart: unless-stopped
+    command: -D /var/lib/sing-box -C /etc/sing-box/ run
+    ports:
+      - 9999:9999
+    volumes:
+      - ./config.enc.json:/etc/sing-box/config.json
