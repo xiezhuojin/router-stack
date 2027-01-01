@@ -1,6 +1,6 @@
 services:
   vector:
-    image: timberio/vector:latest-alpine
+    image: timberio/vector:latest-alpine@sha256:41a52c7d9af19a0f1001e6d37b68a90121c1c730df1af3029f14fdc6afe84073
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
