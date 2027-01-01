@@ -24,3 +24,9 @@ name: singbox
 working_dir: singbox
 compose_files: [compose.yaml]
 timeout: 120
+
+---
+name: vector
+working_dir: vector
+compose_files: [compose.yaml]
+timeout: 120
