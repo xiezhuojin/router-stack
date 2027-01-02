@@ -8,7 +8,7 @@ set -eu
 # https://github.com/kimdre/doco-cd/releases
 IMAGE="ghcr.io/kimdre/doco-cd:0.125.1"
 DATA_VOLUME="doco-cd_data"
-REPO_URL="https://github.com/xiezhuojin/router-stack.git"
+REPO_URL="https://github.com/xiezhuojin/edge-stack.git"
 SOPS_AGE_KEY_FILE="/opt/doco-cd/sops_age_key"
 # Hosts that may receive GIT_ACCESS_TOKEN. Use the host of REPO_URL.
 GIT_AUTH_DOMAINS="${GIT_AUTH_DOMAINS:-"- domains: [github.com]"}"
